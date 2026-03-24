@@ -1,0 +1,37 @@
+controlplane ~ ➜  dls
+-bash: dls: command not found
+
+controlplane ~ ✖ ls
+LICENSE  README.md  values.yaml
+
+controlplane ~ ➜  kubectl get pod -n monitoring
+NAME                                                     READY   STATUS    RESTARTS   AGE
+alertmanager-monitoring-kube-prometheus-alertmanager-0   2/2     Running   0          10m
+monitoring-grafana-5d6bd4c456-lpvbd                      3/3     Running   0          10m
+monitoring-kube-prometheus-operator-7875c47c78-v58f6     1/1     Running   0          10m
+monitoring-kube-state-metrics-67d5f7bf68-8lkzj           1/1     Running   0          10m
+monitoring-prometheus-node-exporter-8dfdt                1/1     Running   0          10m
+monitoring-prometheus-node-exporter-fz4hh                1/1     Running   0          10m
+monitoring-prometheus-node-exporter-z5czg                1/1     Running   0          10m
+prometheus-monitoring-kube-prometheus-prometheus-0       2/2     Running   0          10m
+
+controlplane ~ ➜  kubectl get svc -n monitoring
+NAME                                      TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)                      AGE
+alertmanager-operated                     ClusterIP   None             <none>        9093/TCP,9094/TCP,9094/UDP   10m
+monitoring-grafana                        ClusterIP   172.20.17.239    <none>        80/TCP                       10m
+monitoring-kube-prometheus-alertmanager   ClusterIP   172.20.216.160   <none>        9093/TCP,8080/TCP            10m
+monitoring-kube-prometheus-operator       ClusterIP   172.20.151.20    <none>        443/TCP                      10m
+monitoring-kube-prometheus-prometheus     ClusterIP   172.20.150.248   <none>        9090/TCP,8080/TCP            10m
+monitoring-kube-state-metrics             ClusterIP   172.20.91.241    <none>        8080/TCP                     10m
+monitoring-prometheus-node-exporter       ClusterIP   172.20.179.103   <none>        9100/TCP                     10m
+prometheus-operated                       ClusterIP   None             <none>        9090/TCP                     10m
+
+controlplane ~ ➜  kubectl patch svc monitoring-grafana \
+-n monitoring \
+-p '{"spec": {"type": "NodePort"}}'
+service/monitoring-grafana patched
+
+controlplane ~ ➜  kubectl patch svc monitoring-kube-prometheus-prometheus \
+-n monitoring \
+-p '{"spec": {"type": "NodePort"}}'
+service/monitoring-kube-prometheus-prometheus patched
