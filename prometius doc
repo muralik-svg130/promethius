@@ -66,3 +66,16 @@ prometheus:
   prometheusSpec:
     externalUrl: "http://k8s-monitoring-6871181f18-832995097.us-east-1.elb.amazonaws.com/prometheus"
     routePrefix: /prometheus
+
+
+
+
+
+grafana:
+  grafana.ini:
+    server:
+      root_url: https://grafana.easycodecloud.org
+prometheus:
+  prometheusSpec:
+    externalUrl: https://prometheus.easycodecloud.org
+    routePrefix: /
